@@ -10,10 +10,10 @@ This module provides tools for visualizing and analyzing
 PyQuake3D simulation outputs, including:
 
 - Time series plots of maximum slip rate
+- Slip profiles
 - 2D and 3D animations of fault slip
 - Automatic earthquake event detection
-- Slip statistics and seismic moment calculations
-
+- Event statistics and seismic moment calculations...
 
 
 @author: eyup
@@ -137,6 +137,14 @@ class Ptool:
 
     def __init__(self, path):
         """Initialize the visualization tool."""
+        
+		# This part has been modified because the directory system changed
+        # the outputs are all directed to the Outputfiles directory (ES)
+        if os.path.isdir( os.path.join(path, 'Outputfiles') ):
+            path = os.path.join(path, 'Outputfiles')
+            self.path = path
+        else:
+            path = path
 
         self.path = path
 
