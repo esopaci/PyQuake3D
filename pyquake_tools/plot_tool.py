@@ -1525,41 +1525,41 @@ class Ptool:
 
 
 
-def initiate_restart_files(self, filename='new_init.txt'):
-    """
-    Write restart/initial-condition file from the last output step.
-
-    Column order per cell:
-        rake a b dc f0 tau sigma vel taudot sigdot InitP hs
-    The last four columns (taudot, sigdot, InitP, hs) are written as 0.
-    """
-    # Read the last output step
-    mesh = self.read_mesh(step=self.step.max())
-    cd = mesh.cell_data
-    init = self.Init_mesh.cell_data
-
-    # (array, format) for each non-zero column, in output order
-    columns = [
-        (cd['rake[Degree]'],     '%.12g'),
-        (init['a'],              '%.6g'),
-        (init['b'],              '%.6g'),
-        (init['dc'],             '%.6g'),
-        (cd['fric'],             '%.12g'),   # f0
-        (cd['Shear_[MPa]'],      '%.12g'),   # tau
-        (cd['Normal_[MPa]'],     '%.12g'),   # sigma
-        (cd['Slipv[m/s]'],       '%.16g'),   # vel
-    ]
-
-    n_cells = len(columns[0][0])
-    n_zero_cols = 4                          # taudot, sigdot, InitP, hs
-
-    data = np.column_stack(
-        [np.asarray(arr, dtype=float).ravel() for arr, _ in columns]
-        + [np.zeros(n_cells)] * n_zero_cols
-    )
-    fmt = [f for _, f in columns] + ['%d'] * n_zero_cols
-
-    out_path = os.path.join(self.main_path, filename)
-    np.savetxt(out_path, data, fmt=fmt, delimiter=' ')
-
-    return out_path
+    def initiate_restart_files(self, filename='new_init.txt'):
+        """
+        Write restart/initial-condition file from the last output step.
+    
+        Column order per cell:
+            rake a b dc f0 tau sigma vel taudot sigdot InitP hs
+        The last four columns (taudot, sigdot, InitP, hs) are written as 0.
+        """
+        # Read the last output step
+        mesh = self.read_mesh(step=self.step.max())
+        cd = mesh.cell_data
+        init = self.Init_mesh.cell_data
+    
+        # (array, format) for each non-zero column, in output order
+        columns = [
+            (cd['rake[Degree]'],     '%.12g'),
+            (init['a'],              '%.6g'),
+            (init['b'],              '%.6g'),
+            (init['dc'],             '%.6g'),
+            (cd['fric'],             '%.12g'),   # f0
+            (cd['Shear_[MPa]'],      '%.12g'),   # tau
+            (cd['Normal_[MPa]'],     '%.12g'),   # sigma
+            (cd['Slipv[m/s]'],       '%.16g'),   # vel
+        ]
+    
+        n_cells = len(columns[0][0])
+        n_zero_cols = 4                          # taudot, sigdot, InitP, hs
+    
+        data = np.column_stack(
+            [np.asarray(arr, dtype=float).ravel() for arr, _ in columns]
+            + [np.zeros(n_cells)] * n_zero_cols
+        )
+        fmt = [f for _, f in columns] + ['%d'] * n_zero_cols
+    
+        out_path = os.path.join(self.main_path, filename)
+        np.savetxt(out_path, data, fmt=fmt, delimiter=' ')
+    
+        return out_path
