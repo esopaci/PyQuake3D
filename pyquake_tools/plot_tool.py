@@ -1534,7 +1534,7 @@ class Ptool:
         The last four columns (taudot, sigdot, InitP, hs) are written as 0.
         """
         # Read the last output step
-        mesh = self.read_mesh(step=self.step.max())
+        mesh = self.read_mesh(step=self.steps.max())
         cd = mesh.cell_data
         init = self.Init_mesh.cell_data
     
