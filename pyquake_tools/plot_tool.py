@@ -1540,11 +1540,11 @@ class Ptool:
     
         # (array, format) for each non-zero column, in output order
         columns = [
-            (cd['rake[Degree]'],     '%.12g'),
+            (cd['rake[Degree]'],     '%.12g'), 
             (init['a'],              '%.6g'),
             (init['b'],              '%.6g'),
             (init['dc'],             '%.6g'),
-            (cd['fric'],             '%.12g'),   # f0
+            (init['fric'],             '%.12g'),   # f0 (steady state at v0 not friction)
             (cd['Shear_[MPa]'],      '%.12g'),   # tau
             (cd['Normal_[MPa]'],     '%.12g'),   # sigma
             (cd['Slipv[m/s]'],       '%.16g'),   # vel
