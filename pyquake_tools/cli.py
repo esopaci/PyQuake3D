@@ -34,21 +34,15 @@ def create_parser():
     # Operations
     parser.add_argument("--ts", action="store_true", help="Plot time series")
     parser.add_argument("--ts2", action="store_true", help="Plot time series2")
-
+    parser.add_argument("--restart", action="store_true", help="Initiate the parameters by reading the last printout. "
+                                                                "This helps to restart the simulation if it was incomplete "
+                                                                "for some reason.")
     parser.add_argument("--a2", action="store_true", help="Create 2D animation")
     parser.add_argument("--a3", action="store_true", help="Create 3D animation")
     parser.add_argument("--a3_1", action="store_true", help="Create 3D animation")
     parser.add_argument("--sp", action="store_true", help="Slip profile of the given depth")
 
-    parser.add_argument(
-        "--restart",
-        action="store_true",
-        help=(
-            "Initiate the parameters by reading the last printout. "
-            "This helps to restart the simulation if it was incomplete "
-            "for some reason."
-        ),
-    )
+
     parser.add_argument("--event", action="store_true", help="Extract earthquake events")
     parser.add_argument("--phase", action="store_true", help="Generates phase plot (V vs Psi)")
     parser.add_argument("--event_plot", action="store_true", help="Generates rupture prop. in xvs time")
